@@ -163,6 +163,11 @@ class InstagramScroll {
         // Update button visibility based on scroll position
         this.container.addEventListener('scroll', () => this.updateButtonVisibility());
         this.updateButtonVisibility();
+
+        // Force process Instagram embeds if script is already loaded
+        if (window.instgrm && window.instgrm.Embeds) {
+            window.instgrm.Embeds.process();
+        }
     }
 
     scrollLeft() {
@@ -193,6 +198,75 @@ class InstagramScroll {
 
         // Hide/show next button
         if (scrollLeft + clientWidth >= scrollWidth - 10) {
+            this.nextBtn.style.opacity = '0.5';
+            this.nextBtn.style.pointerEvents = 'none';
+        } else {
+            this.nextBtn.style.opacity = '1';
+            this.nextBtn.style.pointerEvents = 'auto';
+        }
+    }
+}
+
+// ===================================
+// TESTIMONIALS NAVIGATION
+// ===================================
+class TestimonialsNav {
+    constructor() {
+        this.container = document.querySelector('.testimonials-list-horizontal');
+        if (!this.container) return;
+
+        this.prevBtn = document.querySelector('.testimonial-nav-btn.prev');
+        this.nextBtn = document.querySelector('.testimonial-nav-btn.next');
+
+        if (!this.prevBtn || !this.nextBtn) return;
+
+        this.init();
+    }
+
+    getScrollAmount() {
+        const item = this.container.querySelector('.testimonial-item-small');
+        return item ? item.offsetWidth + 25 : 300; // item width + gap
+    }
+
+    init() {
+        // Event listeners
+        this.prevBtn.addEventListener('click', () => this.scrollLeft());
+        this.nextBtn.addEventListener('click', () => this.scrollRight());
+
+        // Update button visibility based on scroll position
+        this.container.addEventListener('scroll', () => this.updateButtons());
+        this.updateButtons();
+    }
+
+    scrollLeft() {
+        this.container.scrollBy({
+            left: -this.getScrollAmount(),
+            behavior: 'smooth'
+        });
+    }
+
+    scrollRight() {
+        this.container.scrollBy({
+            left: this.getScrollAmount(),
+            behavior: 'smooth'
+        });
+    }
+
+    updateButtons() {
+        const { scrollLeft, scrollWidth, clientWidth } = this.container;
+
+        // Hide/show prev button
+        if (scrollLeft <= 5) {
+            this.prevBtn.style.opacity = '0.5';
+            this.prevBtn.style.pointerEvents = 'none';
+        } else {
+            this.prevBtn.style.opacity = '1';
+            this.prevBtn.style.pointerEvents = 'auto';
+        }
+
+        // Hide/show next button
+        // Buffer of 20px to account for rounding errors
+        if (Math.ceil(scrollLeft + clientWidth) >= scrollWidth - 20) {
             this.nextBtn.style.opacity = '0.5';
             this.nextBtn.style.pointerEvents = 'none';
         } else {
@@ -550,35 +624,77 @@ function showNotification(message, type = 'success') {
 }
 
 // ===================================
-// INSTAGRAM REEL INTERACTION
+// VIDEO HOVER TO PLAY (IFRAME EMBED)
 // ===================================
-function initInstagramReels() {
-    const reels = document.querySelectorAll('.instagram-reel');
+function initVideoHoverPlay() {
+    const videoCards = document.querySelectorAll('.video-reel-card');
 
-    reels.forEach(reel => {
-        const videoId = reel.getAttribute('data-video-id');
-        const container = reel.querySelector('.video-container');
+    videoCards.forEach(card => {
+        const videoId = card.getAttribute('data-video-id');
+        const container = card.querySelector('.video-iframe-container');
         if (!videoId || !container) return;
 
-        reel.addEventListener('mouseenter', () => {
-            // Lazy-load the iframe on hover
+        // On mouse enter: Load and play iframe
+        card.addEventListener('mouseenter', () => {
+            // Only create iframe if it doesn't exist
             if (!container.querySelector('iframe')) {
                 const iframe = document.createElement('iframe');
-                // Use the Shorts video ID in an embed URL
-                // enablejsapi=1 allows for potential programmatic control, though autoplay + mute is usually enough
-                iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${videoId}&modestbranding=1&rel=0&showinfo=0`;
-                iframe.allow = "autoplay; encrypted-media";
+
+                // Set attributes for autoplay
+                iframe.setAttribute('allow', 'autoplay; encrypted-media');
+                iframe.setAttribute('allowfullscreen', '');
+                iframe.setAttribute('frameborder', '0');
+
+                // Append to DOM first
                 container.appendChild(iframe);
+
+                // Set source with autoplay parameters
+                // For YouTube: autoplay=1, mute=1 (required for autoplay), loop=1
+                iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${videoId}&modestbranding=1&rel=0&showinfo=0&playsinline=1`;
+
+                // Mark as playing
+                card.classList.add('playing');
             }
         });
 
-        reel.addEventListener('mouseleave', () => {
-            // Remove the iframe on leave to stop playback and save resources
+        // On mouse leave: Remove iframe to stop playback
+        card.addEventListener('mouseleave', () => {
             const iframe = container.querySelector('iframe');
             if (iframe) {
                 iframe.remove();
             }
+            card.classList.remove('playing');
         });
+
+        // Touch support for mobile
+        card.addEventListener('touchstart', (e) => {
+            const iframe = container.querySelector('iframe');
+
+            if (!iframe) {
+                // Stop all other videos first
+                videoCards.forEach(otherCard => {
+                    const otherContainer = otherCard.querySelector('.video-iframe-container');
+                    const otherIframe = otherContainer?.querySelector('iframe');
+                    if (otherIframe) {
+                        otherIframe.remove();
+                        otherCard.classList.remove('playing');
+                    }
+                });
+
+                // Create and play this video
+                const newIframe = document.createElement('iframe');
+                newIframe.setAttribute('allow', 'autoplay; encrypted-media');
+                newIframe.setAttribute('allowfullscreen', '');
+                newIframe.setAttribute('frameborder', '0');
+                container.appendChild(newIframe);
+                newIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${videoId}&modestbranding=1&rel=0&showinfo=0&playsinline=1`;
+                card.classList.add('playing');
+            } else {
+                // Stop this video
+                iframe.remove();
+                card.classList.remove('playing');
+            }
+        }, { passive: true });
     });
 }
 
@@ -618,6 +734,51 @@ function initParallax() {
             el.style.transform = `translateY(${scrolled * speed}px)`;
         });
     });
+}
+
+// ===================================
+// STATS COUNTER ANIMATION
+// ===================================
+function initCounterAnimation() {
+    const stats = document.querySelectorAll('.stat-number');
+
+    if (stats.length === 0) return;
+
+    const observerOptions = {
+        threshold: 0.5,
+        rootMargin: '0px'
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counter = entry.target;
+                const target = parseInt(counter.getAttribute('data-target'));
+                if (isNaN(target)) return;
+
+                const duration = 2000; // 2 seconds
+                const start = 0;
+                const increment = target / (duration / 16); // 60fps
+
+                let current = start;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+
+                updateCounter();
+                observer.unobserve(counter);
+            }
+        });
+    }, observerOptions);
+
+    stats.forEach(stat => observer.observe(stat));
 }
 
 // ===================================
@@ -685,8 +846,14 @@ function throttle(func, limit) {
 // ===================================
 function init() {
 
+    // Initialize counter animation (Moved to top for priority)
+    initCounterAnimation();
+
     // Initialize Instagram horizontal scroll
     new InstagramScroll();
+
+    // Initialize testimonials navigation
+    new TestimonialsNav();
 
     // Initialize mobile navigation
     new MobileNav();
@@ -700,14 +867,11 @@ function init() {
     // Initialize scroll reveal animations
     initScrollReveal();
 
-    // Initialize counter animation
-    initCounterAnimation();
-
     // Initialize form handling
     initFormHandling();
 
-    // Initialize Instagram reels
-    initInstagramReels();
+    // Initialize video hover to play
+    initVideoHoverPlay();
 
     // Initialize header scroll effect
     initHeaderScroll();
@@ -721,7 +885,32 @@ function init() {
     // Initialize lazy loading
     initLazyLoading();
 
+    // Initialize floating menu
+    initFloatingMenu();
+
     console.log('Invisalign Landing Page Initialized 🦷✨');
+}
+
+/**
+ * Floating Action Menu Toggle
+ */
+function initFloatingMenu() {
+    const wrapper = document.querySelector('.floating-actions-wrapper');
+    const toggle = document.querySelector('.fab-toggle');
+
+    if (toggle && wrapper) {
+        toggle.addEventListener('click', (e) => {
+            wrapper.classList.toggle('active');
+            e.stopPropagation();
+        });
+
+        // Close menu when clicking anywhere else on the page
+        document.addEventListener('click', (e) => {
+            if (!wrapper.contains(e.target)) {
+                wrapper.classList.remove('active');
+            }
+        });
+    }
 }
 
 // ===================================

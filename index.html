@@ -59,7 +59,6 @@
                         <img src="assets/logo.png" alt="Sculpt Dental Hospital - Your Trusted Smile Partner"
                             class="logo-image" loading="lazy" decoding="async">
                     </div>
-
                 </div>
             </div>
         </nav>
@@ -80,20 +79,8 @@
             </div>
         </div>
         <div class="container">
-            <div class="hero-content">
-                <h1 class="slide-title">Transform Your Smile<br><span class="highlight">Invisibly</span></h1>
-                <p class="slide-text">Experience the freedom of Invisalign clear aligners - the modern way to
-                    straighten your teeth without metal braces</p>
-                <div class="slide-actions">
-                    <a href="#enquiry" class="btn btn-large btn-primary">Start Your Journey</a>
-                    <a href="#about" class="btn btn-large btn-secondary">Learn More</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Static Hero Form -->
-        <div class="hero-form-wrapper">
-            <div class="container">
+            <div class="hero-row">
+                <!-- Form on Left -->
                 <div class="hero-form-card">
                     <h3>Book Free Consultation</h3>
                     <p>Start your smile journey today</p>
@@ -112,6 +99,17 @@
                         </div>
                         <button type="submit" class="btn btn-primary btn-block">Book Appointment</button>
                     </form>
+                </div>
+
+                <!-- Text Content on Right -->
+                <div class="hero-content">
+                    <h1 class="slide-title">Transform Your Smile<br><span class="highlight">Invisibly</span></h1>
+                    <p class="slide-text">Experience the freedom of Invisalign clear aligners - the modern way to
+                        straighten your teeth without metal braces</p>
+                    <div class="slide-actions">
+                        <a href="#enquiry" class="btn btn-large btn-primary">Start Your Journey</a>
+                        <a href="#about" class="btn btn-large btn-secondary">Learn More</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -439,6 +437,69 @@
             </div>
     </section>
 
+    <!-- Instagram Reels Section -->
+    <section id="reels" class="section instagram-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Case Studies</span>
+                <h2 class="section-title">Success Stories on Reels</h2>
+                <p class="section-subtitle">Watch our patient transformations and expert insights from our Instagram
+                    feed</p>
+            </div>
+
+            <div class="instagram-scroll-wrapper">
+                <button class="instagram-scroll-btn prev" aria-label="Previous">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <div class="instagram-feed-horizontal">
+                    <!-- Reel 1: Instagram Embed -->
+                    <div class="instagram-reel-card">
+                        <div class="reel-embed-container">
+                            <blockquote class="instagram-media"
+                                data-instgrm-permalink="https://www.instagram.com/reel/DR81hwRkxDd/?igsh=NnhkeGtqYmh5aTMw"
+                                data-instgrm-captioned="false" data-instgrm-version="14"></blockquote>
+                        </div>
+                    </div>
+
+                    <!-- Reel 2: Instagram Embed -->
+                    <div class="instagram-reel-card">
+                        <div class="reel-embed-container">
+                            <blockquote class="instagram-media"
+                                data-instgrm-permalink="https://www.instagram.com/reel/DR7A4_jEx9Y/?igsh=MXB4OWNxanhmbjhhMg=="
+                                data-instgrm-captioned="false" data-instgrm-version="14"></blockquote>
+                        </div>
+                    </div>
+
+                    <!-- Reel 3: Instagram Embed -->
+                    <div class="instagram-reel-card">
+                        <div class="reel-embed-container">
+                            <blockquote class="instagram-media"
+                                data-instgrm-permalink="https://www.instagram.com/reel/DR4ngD6DDmf/?igsh=ajd2YnZoNXp4d2U0"
+                                data-instgrm-captioned="false" data-instgrm-version="14"></blockquote>
+                        </div>
+                    </div>
+
+                    <!-- Reel 4: Instagram Embed -->
+                    <div class="instagram-reel-card">
+                        <div class="reel-embed-container">
+                            <blockquote class="instagram-media"
+                                data-instgrm-permalink="https://www.instagram.com/reel/DSFT_Xmk2-o/?igsh=emo5MG42cDhkaW1l"
+                                data-instgrm-captioned="false" data-instgrm-version="14"></blockquote>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="instagram-scroll-btn next" aria-label="Next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Embed Script -->
+    <script async src="https://www.instagram.com/embed.js"></script>
+
     <!-- Reviews Section -->
     <section class="section reviews-section">
         <div class="container">
@@ -451,34 +512,51 @@
             <div class="reviews-container">
                 <!-- Static Google Review Summary (Left Side) -->
                 <div class="google-stats-sidebar">
-                    <div class="google-rating-summary">
-                        <h3>Google Rating</h3>
-                        <div class="google-stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
+                    <div class="google-header-row">
+                        <div class="google-brand">
+                            <i class="fab fa-google"></i>
+                            <span>Reviews</span>
                         </div>
-                        <p class="google-rating-text">5.0 / 5.0</p>
-                        <p class="review-count">179 Reviews</p>
+                        <span class="rating-badge">Excellent</span>
                     </div>
 
-
+                    <div class="google-main-score">
+                        <span class="score-number">5.0</span>
+                        <div class="score-details">
+                            <div class="google-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="review-count">Based on 179 reviews</p>
+                        </div>
+                    </div>
 
                     <div class="google-highlights">
-                        <span class="highlight-tag"><i class="fas fa-award"></i> Invisalign Diamond</span>
-                        <span class="highlight-tag"><i class="fas fa-certificate"></i> Certified Care</span>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Invisalign Diamond Provider</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Certified Care Excellence</span>
+                        </div>
                     </div>
 
-                    <a href="https://share.google/al9ez7HK0QMFTF0IM" target="_blank" class="btn btn-secondary btn-sm"
+                    <a href="https://share.google/llJesr4zClJ90vhiK" target="_blank" class="btn btn-google-outline"
                         rel="noopener noreferrer">
-                        View All
+                        See All 179 Reviews
                     </a>
                 </div>
 
-                <!-- Testimonials Horizontal Scroll (Right Side) -->
-                <div class="testimonials-scroll-wrapper">
+                <!-- Testimonials with Navigation -->
+                <div class="testimonials-nav-wrapper">
+                    <button class="testimonial-nav-btn prev" aria-label="Previous">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
                     <div class="testimonials-list-horizontal">
                         <!-- Testimonial 1 -->
                         <div class="testimonial-item-small">
@@ -496,7 +574,6 @@
                                 clinic in Chennai."</p>
                             <div class="testimonial-footer">
                                 <strong>Joshua Andrew</strong>
-                                <!-- <span>Marketing Manager</span> -->
                             </div>
                         </div>
 
@@ -514,7 +591,6 @@
                                 aligners or dental care"</p>
                             <div class="testimonial-footer">
                                 <strong>krish aravind</strong>
-                                <!-- <span>Software Engineer</span> -->
                             </div>
                         </div>
 
@@ -524,7 +600,7 @@
                                 <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
                                     class="fas fa-star"></i><i class="fas fa-star"></i>
                             </div>
-                            <p class="testimonial-text">"I’ve been taking my daughter to Sculpt Dental for her
+                            <p class="testimonial-text">"I've been taking my daughter to Sculpt Dental for her
                                 Invisalign treatment, and the experience has been excellent. Dr. Sanjay is very friendly
                                 and approachable, making my daughter feel comfortable throughout the process. The
                                 treatment is thorough and effective, the staff are welcoming and attentive, and they
@@ -532,15 +608,14 @@
                             <div class="testimonial-footer">
                                 <strong>
                                     Ganesh Manoharan</strong>
-                                <!-- <span>Teacher</span> -->
                             </div>
                         </div>
 
-                        <!-- Featured Review Card (Followed by row) -->
+                        <!-- Featured Review Card -->
                         <div class="featured-review-card-static">
                             <div class="featured-tag">Featured Review</div>
                             <div class="reviewer-header">
-                                <div class="reviewer-avatar">J</div>
+                                <div class="reviewer-avatar">S</div>
                                 <div class="reviewer-info">
                                     <h4>sakeenaah Harris</h4>
                                     <div class="review-stars-small">
@@ -558,168 +633,14 @@
                                 It's a honest recommendation from us."</p>
                         </div>
                     </div>
+
+                    <button class="testimonial-nav-btn next" aria-label="Next">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
                 </div>
             </div>
     </section>
 
-    <!-- Instagram Feed -->
-    <section class="section instagram-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Follow Our Journey</span>
-                <h2 class="section-title">Smile Transformations</h2>
-                <p class="section-subtitle">Real results and patient journeys captured in video</p>
-            </div>
-
-            <div class="instagram-scroll-wrapper">
-                <button class="instagram-scroll-btn prev" aria-label="Previous">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <button class="instagram-scroll-btn next" aria-label="Next">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-
-                <div class="instagram-feed-horizontal">
-                    <a href="https://youtube.com/shorts/dDVLMJ3b17E" target="_blank" class="instagram-reel"
-                        data-video-id="dDVLMJ3b17E" aria-label="Smile Transformation Video">
-                        <div class="video-container"></div>
-                        <img src="https://img.youtube.com/vi/dDVLMJ3b17E/hqdefault.jpg" alt="6 Month Transformation"
-                            class="reel-thumbnail">
-                        <div class="reel-overlay">
-                            <i class="fab fa-youtube"></i>
-                            <span>View on YouTube</span>
-                        </div>
-                        <div class="reel-content">
-                            <i class="fas fa-play-circle"></i>
-                        </div>
-                        <div class="reel-info">
-                            <span class="reel-title">6 Month Transformation</span>
-                        </div>
-                    </a>
-
-                    <a href="https://youtube.com/shorts/dDVLMJ3b17E" target="_blank" class="instagram-reel"
-                        data-video-id="dDVLMJ3b17E" aria-label="Smile Transformation Video">
-                        <div class="video-container"></div>
-                        <img src="https://img.youtube.com/vi/dDVLMJ3b17E/hqdefault.jpg" alt="Before & After"
-                            class="reel-thumbnail">
-                        <div class="reel-overlay">
-                            <i class="fab fa-youtube"></i>
-                            <span>View on YouTube</span>
-                        </div>
-                        <div class="reel-content">
-                            <i class="fas fa-play-circle"></i>
-                        </div>
-                        <div class="reel-info">
-                            <span class="reel-title">Before & After</span>
-                        </div>
-                    </a>
-
-                    <a href="https://youtube.com/shorts/dDVLMJ3b17E" target="_blank" class="instagram-reel"
-                        data-video-id="dDVLMJ3b17E" aria-label="Smile Transformation Video">
-                        <div class="video-container"></div>
-                        <img src="https://img.youtube.com/vi/dDVLMJ3b17E/hqdefault.jpg" alt="Treatment Journey"
-                            class="reel-thumbnail">
-                        <div class="reel-overlay">
-                            <i class="fab fa-youtube"></i>
-                            <span>View on YouTube</span>
-                        </div>
-                        <div class="reel-content">
-                            <i class="fas fa-play-circle"></i>
-                        </div>
-                        <div class="reel-info">
-                            <span class="reel-title">Treatment Journey</span>
-                        </div>
-                    </a>
-
-                    <a href="https://youtube.com/shorts/dDVLMJ3b17E" target="_blank" class="instagram-reel"
-                        data-video-id="dDVLMJ3b17E" aria-label="Smile Transformation Video">
-                        <div class="video-container"></div>
-                        <img src="https://img.youtube.com/vi/dDVLMJ3b17E/hqdefault.jpg" alt="Confidence Boost"
-                            class="reel-thumbnail">
-                        <div class="reel-overlay">
-                            <i class="fab fa-youtube"></i>
-                            <span>View on YouTube</span>
-                        </div>
-                        <div class="reel-content">
-                            <i class="fas fa-play-circle"></i>
-                        </div>
-                        <div class="reel-info">
-                            <span class="reel-title">Confidence Boost</span>
-                        </div>
-                    </a>
-
-                    <a href="https://youtube.com/shorts/dDVLMJ3b17E" target="_blank" class="instagram-reel"
-                        data-video-id="dDVLMJ3b17E" aria-label="Smile Transformation Video">
-                        <div class="video-container"></div>
-                        <img src="https://img.youtube.com/vi/dDVLMJ3b17E/hqdefault.jpg" alt="Smile Reveal"
-                            class="reel-thumbnail">
-                        <div class="reel-overlay">
-                            <i class="fab fa-youtube"></i>
-                            <span>View on YouTube</span>
-                        </div>
-                        <div class="reel-content">
-                            <i class="fas fa-play-circle"></i>
-                        </div>
-                        <div class="reel-info">
-                            <span class="reel-title">Smile Reveal</span>
-                        </div>
-                    </a>
-
-                    <a href="https://youtube.com/shorts/dDVLMJ3b17E" target="_blank" class="instagram-reel"
-                        data-video-id="dDVLMJ3b17E" aria-label="Smile Transformation Video">
-                        <div class="video-container"></div>
-                        <img src="https://img.youtube.com/vi/dDVLMJ3b17E/hqdefault.jpg" alt="Happy Patient"
-                            class="reel-thumbnail">
-                        <div class="reel-overlay">
-                            <i class="fab fa-youtube"></i>
-                            <span>View on YouTube</span>
-                        </div>
-                        <div class="reel-content">
-                            <i class="fas fa-play-circle"></i>
-                        </div>
-                        <div class="reel-info">
-                            <span class="reel-title">Happy Patient</span>
-                        </div>
-                    </a>
-
-                    <a href="https://youtube.com/shorts/dDVLMJ3b17E" target="_blank" class="instagram-reel"
-                        data-video-id="dDVLMJ3b17E" aria-label="Smile Transformation Video">
-                        <div class="video-container"></div>
-                        <img src="https://img.youtube.com/vi/dDVLMJ3b17E/hqdefault.jpg" alt="Week 12 Update"
-                            class="reel-thumbnail">
-                        <div class="reel-overlay">
-                            <i class="fab fa-youtube"></i>
-                            <span>View on YouTube</span>
-                        </div>
-                        <div class="reel-content">
-                            <i class="fas fa-play-circle"></i>
-                        </div>
-                        <div class="reel-info">
-                            <span class="reel-title">Week 12 Update</span>
-                        </div>
-                    </a>
-
-                    <a href="https://youtube.com/shorts/dDVLMJ3b17E" target="_blank" class="instagram-reel"
-                        data-video-id="dDVLMJ3b17E" aria-label="Smile Transformation Video">
-                        <div class="video-container"></div>
-                        <img src="https://img.youtube.com/vi/dDVLMJ3b17E/hqdefault.jpg" alt="Perfect Alignment"
-                            class="reel-thumbnail">
-                        <div class="reel-overlay">
-                            <i class="fab fa-youtube"></i>
-                            <span>View on YouTube</span>
-                        </div>
-                        <div class="reel-content">
-                            <i class="fas fa-play-circle"></i>
-                        </div>
-                        <div class="reel-info">
-                            <span class="reel-title">Perfect Alignment</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-        </div>
-    </section>
 
     <!-- Footer -->
     <footer class="footer">
@@ -757,23 +678,29 @@
         </div>
     </footer>
 
-    <!-- Floating Action Buttons -->
-    <div class="floating-actions">
-        <a href="#enquiry" class="float-btn book-now" aria-label="Book Now">
-            <i class="fas fa-calendar-check"></i>
-            <span class="btn-text">Book Now</span>
-            <span class="tooltip">Book Appointment</span>
-        </a>
-        <a href="https://wa.me/919840899788" class="float-btn whatsapp" aria-label="Chat on WhatsApp" target="_blank">
-            <i class="fab fa-whatsapp"></i>
-            <span class="btn-text">WhatsApp</span>
-            <span class="tooltip">Chat with us</span>
-        </a>
-        <a href="tel:+919840899788" class="float-btn call" aria-label="Call Now">
-            <i class="fas fa-phone-alt"></i>
-            <span class="btn-text">Call Now</span>
-            <span class="tooltip">Call Now</span>
-        </a>
+    <!-- Collapsible Floating Action Menu -->
+    <div class="floating-actions-wrapper">
+        <button class="fab-toggle" aria-label="Toggle Contact Menu">
+            <i class="fas fa-plus"></i>
+        </button>
+        <div class="floating-actions">
+            <a href="#enquiry" class="float-btn book-now" aria-label="Book Now">
+                <i class="fas fa-calendar-check"></i>
+                <span class="btn-text">Book Now</span>
+                <span class="tooltip">Book Appointment</span>
+            </a>
+            <a href="https://wa.me/919840899788" class="float-btn whatsapp" aria-label="Chat on WhatsApp"
+                target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                <span class="btn-text">WhatsApp</span>
+                <span class="tooltip">Chat with us</span>
+            </a>
+            <a href="tel:+919840899788" class="float-btn call" aria-label="Call Now">
+                <i class="fas fa-phone-alt"></i>
+                <span class="btn-text">Call Now</span>
+                <span class="tooltip">Call Now</span>
+            </a>
+        </div>
     </div>
 
     <script src="script.js" defer></script>
